@@ -1,0 +1,42 @@
+<!--
+Input: string argument of email data
+  - email messages delimited by ##||##
+  - email message has 5 parts, delimited by #/#
+    - sender, subject, date, recipient, body
+Output:
+  - number of email messages
+  - date range of email messages
+ -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script src="https://dbdwvr6p7sskw.cloudfront.net/210/files/email_data_v2.js"></script>
+  <script>
+    function mailCount(emailData) {
+      let emailMessages = emailData.split('#||#')
+      let emailDates = emailMessages.map(email => email.split('#/#')[2])
+
+      console.log(`Count of Email: ${emailMessages.length}`)
+      console.log(displayDate(emailDates))
+
+
+    }
+    function displayDate(dates) {
+      dates = dates.map(date => new Date(date.split(' ')[1]))
+      let sortedDates = dates.sort()
+      return `${sortedDates[0].toDateString()} - ${sortedDates[sortedDates.length - 1].toDateString()}`
+    }
+
+
+
+    mailCount(emailData)
+  </script>
+</body>
+</html>
